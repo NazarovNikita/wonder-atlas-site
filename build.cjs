@@ -136,7 +136,8 @@ ${steps(['Откройте настройки (шестерёнка на гла�
 <li>Облачное сохранение и профиль Google Play Игр управляются Google: их можно удалить в настройках Google Play Игр и аккаунта Google.</li>
 </ul>
 <h2>Что остаётся</h2>
-<p>Разработчик не хранит ваших данных, поэтому после удаления у него ничего не остаётся. Если нужна помощь, напишите на ${mail}.</p>`,
+<p>Разработчик не хранит ваших данных, поэтому после удаления у него ничего не остаётся.</p>
+<p>Если нужна помощь, напишите на ${mail}.</p>`,
 en:`<h1>How to delete your data</h1>
 <p class="date">Wonder Atlas · ${DEV.en}</p>
 <p>Wonder Atlas has no account of its own: the game keeps your progress on your phone and, if you are signed in to Google Play Games, a copy of it in Play Games saved games.</p>
