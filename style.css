@@ -8,9 +8,9 @@ a{color:var(--teal);font-weight:800;text-underline-offset:3px;overflow-wrap:anyw
 a:hover{color:var(--ink)}
 .page{max-width:760px;margin:0 auto;padding:24px 16px 48px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:22px;font-weight:1000;text-shadow:0 2px 0 #0a1f2466}
+.brand,.brand:hover{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:22px;font-weight:1000;text-shadow:0 2px 0 #0a1f2466}.brand:hover{opacity:.85}
 .brand img{width:48px;height:48px}
-.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;background:#183f49b3;color:#fff3d0;text-decoration:none;font-size:15px}
+.lang:hover{color:#fff;background:#183f49}.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;background:#183f49b3;color:#fff3d0;text-decoration:none;font-size:15px}
 .card{padding:28px 24px;border-radius:26px;background:var(--cream);box-shadow:0 4px 0 var(--edge)}
 h1{margin:0 0 4px;font-size:clamp(24px,7vw,34px);line-height:1.15;font-weight:1000;overflow-wrap:anywhere;hyphens:auto}
 h2{margin:28px 0 8px;font-size:21px;line-height:1.25;font-weight:900}
@@ -22,6 +22,11 @@ li{margin-bottom:6px}
 .short ul{margin:0}
 .actions{display:grid;gap:12px;margin-top:22px}
 .button{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 20px;border-radius:18px;background:var(--gold);color:#3b2a0a;box-shadow:0 5px 0 var(--gold-edge);text-decoration:none;text-align:center;line-height:1.25;font-size:18px;font-weight:900}
-.button.plain{background:#fff;box-shadow:0 4px 0 var(--edge);color:var(--ink)}
+.button:hover{color:#3b2a0a;filter:brightness(1.05)}.button.plain:hover{color:var(--ink)}.button.plain{background:#fff;box-shadow:0 4px 0 var(--edge);color:var(--ink)}
 .foot{margin-top:24px;color:var(--muted);font-size:14px;text-align:center}
 @media (min-width:600px){.card{padding:36px 40px}.actions{grid-template-columns:1fr 1fr}}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 4px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 4px 0 var(--edge)}
+.shots figcaption{margin-top:8px;color:var(--muted);font-size:13px;font-weight:700;line-height:1.35;text-align:center}
+@media (max-width:520px){.shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.shots figure{scroll-snap-align:start}}

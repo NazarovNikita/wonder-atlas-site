@@ -9,12 +9,12 @@ const T={
  ru:{lang:'ru',other:'en',otherLabel:'English',home:'/',privacy:'/privacy/',del:'/delete/',
   tagline:'Мир открывается по слову',
   about:'Wonder Atlas — игра-кроссворд: собирайте слова из букв круга, открывайте главы и места путешествия. Без рекламы и покупок, играть можно без интернета.',
-  policy:'Политика конфиденциальности',deleteTitle:'Как удалить данные',
+  policy:'Политика конфиденциальности',deleteTitle:'Как удалить данные',shots:['Главный экран: глава путешествия и подарок дня','Кроссворд и круг букв','Главы путешествия'],
   foot:`Разработчик: ${DEV.ru} · ${mail}`},
  en:{lang:'en',other:'ru',otherLabel:'Русский',home:'/en/',privacy:'/en/privacy/',del:'/en/delete/',
   tagline:'The world opens word by word',
   about:'Wonder Atlas is a crossword game: build words from the letters of the wheel and open the chapters and places of a journey. No ads and no purchases; it plays offline.',
-  policy:'Privacy Policy',deleteTitle:'How to delete your data',
+  policy:'Privacy Policy',deleteTitle:'How to delete your data',shots:['Home: a chapter of the journey and the daily gift','The crossword and the letter wheel','The chapters of the journey'],
   foot:`Developer: ${DEV.en} · ${mail}`},
 };
 const page=(t,{title,description,path:here,body})=>`<!doctype html>
@@ -47,6 +47,7 @@ for(const t of Object.values(T)){
  out((t.lang==='en'?'en/':'')+'index.html',page(t,{title:'Wonder Atlas',description:t.about,path:t.home==='/'?'/':'/en/',body:`<h1>Wonder Atlas</h1>
 <p class="date">${t.tagline}</p>
 <p>${t.about}</p>
+<div class="shots">${['home','game','chapters'].map((n,i)=>`<figure><img src="/screens/${n}.jpg" width="720" height="1558" alt="${t.shots[i]}" loading="lazy"><figcaption>${t.shots[i]}</figcaption></figure>`).join('')}</div>
 <div class="actions"><a class="button" href="${t.privacy}">${t.policy}</a><a class="button plain" href="${t.del}">${t.deleteTitle}</a></div>`}));
 }
 
@@ -75,7 +76,7 @@ ru:`<h1>Политика конфиденциальности</h1>
 </ul>
 <p>Подробно — на странице <a href="/delete/">«Как удалить данные»</a>.</p>
 <h2>Дети</h2>
-<p>Игра подходит для всех возрастов и не собирает никаких данных сверх описанных выше. Если вы считаете, что нам нужно что-то знать о данных ребёнка, напишите на ${mail}.</p>
+<p>Игра не собирает персональные данные ни у взрослых, ни у детей сверх описанного выше. Если вы родитель и у вас есть вопросы о данных ребёнка, напишите на ${mail}.</p>
 <h2>Изменения политики</h2>
 <p>Если политика изменится, новая версия появится на этой странице с новой датой вступления в силу.</p>
 <h2>Контакты</h2>
@@ -103,7 +104,7 @@ en:`<h1>Privacy Policy</h1>
 </ul>
 <p>See <a href="/en/delete/">How to delete your data</a> for the details.</p>
 <h2>Children</h2>
-<p>The game is suitable for all ages and collects no data beyond what is described above. If you think we should know something about a child's data, write to ${mail}.</p>
+<p>The game collects no personal data from adults or children beyond what is described above. If you are a parent and have questions about your child's data, write to ${mail}.</p>
 <h2>Changes to this policy</h2>
 <p>If this policy changes, the new version will appear on this page with a new effective date.</p>
 <h2>Contact</h2>
