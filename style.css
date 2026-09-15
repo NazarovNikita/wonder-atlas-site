@@ -41,6 +41,8 @@ li{margin-bottom:6px}
 .button:hover{color:#3b2a0a;filter:brightness(1.05)}.button.plain:hover{color:var(--ink)}.button.plain{background:#fff;box-shadow:0 4px 0 var(--edge);color:var(--ink)}
 .foot{width:fit-content;max-width:100%;box-sizing:border-box;margin:24px auto 0;padding:8px 16px;border-radius:18px;background:#183f49c7;color:#fff;font-size:15px;text-align:center}
 .foot a{color:#fff3d0}
+.pg{white-space:nowrap}
+.pg svg{display:inline-block;width:1.1em;height:1.1em;margin-right:.2em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:600px){.card{padding:36px 40px}.actions{grid-template-columns:1fr 1fr}}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 4px}
 .shots :is(figure,li){margin:0}
