@@ -6,14 +6,15 @@
 <title>Политика конфиденциальности · Wonder Atlas</title>
 <meta name="description" content="Политика конфиденциальности Wonder Atlas">
 <link rel="icon" href="/favicon.png">
-<link rel="alternate" hreflang="ru" href="https://wonder-atlas.nazarov.io/privacy/">
-<link rel="alternate" hreflang="en" href="https://wonder-atlas.nazarov.io/en/privacy/">
-<link rel="stylesheet" href="/style.css">
+<script>try{if(localStorage.getItem('wa-a11y')==='1')document.documentElement.classList.add('a11y');}catch(e){}</script>
+<link rel="preload" href="/fonts/nunito-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=cbee541645">
 </head>
 <body>
 <div class="page">
-<header class="top"><a class="brand" href="/"><img src="/icon.png" alt="" width="48" height="48">Wonder Atlas</a><a class="lang" href="/en/privacy/" hreflang="en" lang="en">English</a></header>
+<header class="top"><a class="brand" href="/"><img src="/icon.png" alt="" width="48" height="48"><span>Wonder Atlas</span></a><span class="tools"><button type="button" class="a11y-toggle" data-a11y aria-pressed="false" data-on="Обычная версия" data-off="Для слабовидящих"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Для слабовидящих</span></button></span></header>
 <main class="card">
+<a class="back" href="/" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Назад</a>
 <h1>Политика конфиденциальности</h1>
 <p class="date">Wonder Atlas · действует с 15 сентября 2026 года</p>
 <p>Эта политика описывает, какие данные использует игра Wonder Atlas для Android и что с ними происходит. Разработчик игры — Никита Назаров, связаться: <a href="mailto:privacy@wonder-atlas.nazarov.io">privacy@wonder-atlas.nazarov.io</a>.</p>
@@ -32,8 +33,8 @@
 <p>Игра не запрашивает доступ к местоположению, контактам, фото, микрофону и камере, не использует рекламный идентификатор, не собирает адрес электронной почты и платёжные данные.</p>
 <h2>Как долго хранятся данные и как их удалить</h2>
 <ul>
-<li>Прогресс на телефоне хранится, пока установлена игра. Он удаляется кнопкой «Удалить мои данные» в настройках игры, очисткой данных приложения или удалением игры.</li>
-<li>Облачное сохранение хранится в вашем аккаунте Google, пока вы его не удалите: кнопкой «Удалить мои данные» в игре или средствами Google Play Игр.</li>
+<li>Прогресс на телефоне хранится, пока установлена игра. Он удаляется кнопкой «Удалить данные» в настройках игры, очисткой данных приложения или удалением игры.</li>
+<li>Облачное сохранение хранится в вашем аккаунте Google, пока вы его не удалите: кнопкой «Удалить данные» в игре или средствами Google Play Игр.</li>
 </ul>
 <p>Подробно — на странице <a href="/delete/">«Как удалить данные»</a>.</p>
 <h2>Дети</h2>
@@ -45,5 +46,9 @@
 </main>
 <p class="foot">Разработчик: Никита Назаров · <a href="mailto:privacy@wonder-atlas.nazarov.io">privacy@wonder-atlas.nazarov.io</a></p>
 </div>
+<script>(()=>{const root=document.documentElement,button=document.querySelector('[data-a11y]');
+ const paint=()=>{const on=root.classList.contains('a11y');button.setAttribute('aria-pressed',String(on));button.querySelector('span').textContent=on?button.dataset.on:button.dataset.off;};
+ button.addEventListener('click',()=>{root.classList.toggle('a11y');try{localStorage.setItem('wa-a11y',root.classList.contains('a11y')?'1':'0');}catch(e){}paint();});paint();})();
+document.querySelector('[data-back]')?.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch{}});</script>
 </body>
 </html>

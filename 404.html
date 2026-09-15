@@ -6,17 +6,21 @@
 <title>Wonder Atlas</title>
 <meta name="description" content="Wonder Atlas — игра-кроссворд: собирайте слова из букв круга, открывайте главы и места путешествия. Без рекламы и покупок, играть можно без интернета.">
 <link rel="icon" href="/favicon.png">
-<link rel="alternate" hreflang="ru" href="https://wonder-atlas.nazarov.io/">
-<link rel="alternate" hreflang="en" href="https://wonder-atlas.nazarov.io/en/">
-<link rel="stylesheet" href="/style.css">
+<script>try{if(localStorage.getItem('wa-a11y')==='1')document.documentElement.classList.add('a11y');}catch(e){}</script>
+<link rel="preload" href="/fonts/nunito-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=cbee541645">
 </head>
 <body>
 <div class="page">
-<header class="top"><a class="brand" href="/"><img src="/icon.png" alt="" width="48" height="48">Wonder Atlas</a><a class="lang" href="/en/" hreflang="en" lang="en">English</a></header>
+<header class="top"><span class="brand" aria-current="page"><img src="/icon.png" alt="" width="48" height="48"><span>Wonder Atlas</span></span><span class="tools"><button type="button" class="a11y-toggle" data-a11y aria-pressed="false" data-on="Обычная версия" data-off="Для слабовидящих"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Для слабовидящих</span></button></span></header>
 <main class="card">
-<h1>Страница не найдена</h1><p>Page not found.</p><div class="actions"><a class="button" href="/">Wonder Atlas</a><a class="button plain" href="/en/">English</a></div>
+<h1>Страница не найдена</h1><div class="actions"><a class="button" href="/">Wonder Atlas</a></div>
 </main>
 <p class="foot">Разработчик: Никита Назаров · <a href="mailto:privacy@wonder-atlas.nazarov.io">privacy@wonder-atlas.nazarov.io</a></p>
 </div>
+<script>(()=>{const root=document.documentElement,button=document.querySelector('[data-a11y]');
+ const paint=()=>{const on=root.classList.contains('a11y');button.setAttribute('aria-pressed',String(on));button.querySelector('span').textContent=on?button.dataset.on:button.dataset.off;};
+ button.addEventListener('click',()=>{root.classList.toggle('a11y');try{localStorage.setItem('wa-a11y',root.classList.contains('a11y')?'1':'0');}catch(e){}paint();});paint();})();
+document.querySelector('[data-back]')?.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch{}});</script>
 </body>
 </html>

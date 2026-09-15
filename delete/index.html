@@ -6,23 +6,21 @@
 <title>Как удалить данные · Wonder Atlas</title>
 <meta name="description" content="Как удалить данные Wonder Atlas">
 <link rel="icon" href="/favicon.png">
-<link rel="alternate" hreflang="ru" href="https://wonder-atlas.nazarov.io/delete/">
-<link rel="alternate" hreflang="en" href="https://wonder-atlas.nazarov.io/en/delete/">
-<link rel="stylesheet" href="/style.css">
+<script>try{if(localStorage.getItem('wa-a11y')==='1')document.documentElement.classList.add('a11y');}catch(e){}</script>
+<link rel="preload" href="/fonts/nunito-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=cbee541645">
 </head>
 <body>
 <div class="page">
-<header class="top"><a class="brand" href="/"><img src="/icon.png" alt="" width="48" height="48">Wonder Atlas</a><a class="lang" href="/en/delete/" hreflang="en" lang="en">English</a></header>
+<header class="top"><a class="brand" href="/"><img src="/icon.png" alt="" width="48" height="48"><span>Wonder Atlas</span></a><span class="tools"><button type="button" class="a11y-toggle" data-a11y aria-pressed="false" data-on="Обычная версия" data-off="Для слабовидящих"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Для слабовидящих</span></button></span></header>
 <main class="card">
+<a class="back" href="/" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Назад</a>
 <h1>Как удалить данные</h1>
 <p class="date">Wonder Atlas · Никита Назаров</p>
 <p>У Wonder Atlas нет своего аккаунта: игра хранит прогресс на телефоне и, если вы вошли в Google Play Игры, копию прогресса в облачных сохранениях Play Игр.</p>
 <h2>В игре</h2>
-<ol>
-<li>Откройте настройки игры (шестерёнка на главном экране).</li>
-<li>Внизу нажмите «Удалить мои данные» и подтвердите.</li>
-</ol>
-<p>Игра сразу удалит прогресс на этом телефоне и облачное сохранение Wonder Atlas в Google Play Играх и начнёт путешествие с первого уровня. Отменить удаление нельзя.</p>
+<ol class="shots steps"><li><img src="/screens/delete-settings.jpg?v=b1aa1e03fd" width="720" height="1558" alt="" loading="lazy"><p class="cap">Откройте настройки (шестерёнка на главном экране) и внизу нажмите «Удалить данные».</p></li><li><img src="/screens/delete-confirm.jpg?v=84aa8471f4" width="720" height="1558" alt="" loading="lazy"><p class="cap">Напишите «удалить данные» и нажмите «Удалить». Так данные не удалятся случайным нажатием.</p></li><li><img src="/screens/delete-done.jpg?v=90ea374bb8" width="720" height="1558" alt="" loading="lazy"><p class="cap">Готово: нажмите «Выйти», игра закроется.</p></li></ol>
+<p>Игра удалит прогресс на этом телефоне и, если вы вошли в Play Игры, облачное сохранение Wonder Atlas в Google Play Играх. Отменить удаление нельзя. Если снова открыть игру, путешествие начнётся с первого уровня.</p>
 <h2>Без игры</h2>
 <ul>
 <li>Прогресс на телефоне: удалите игру или очистите её данные в настройках Android (Приложения → Wonder Atlas → Хранилище → Очистить данные).</li>
@@ -33,5 +31,9 @@
 </main>
 <p class="foot">Разработчик: Никита Назаров · <a href="mailto:privacy@wonder-atlas.nazarov.io">privacy@wonder-atlas.nazarov.io</a></p>
 </div>
+<script>(()=>{const root=document.documentElement,button=document.querySelector('[data-a11y]');
+ const paint=()=>{const on=root.classList.contains('a11y');button.setAttribute('aria-pressed',String(on));button.querySelector('span').textContent=on?button.dataset.on:button.dataset.off;};
+ button.addEventListener('click',()=>{root.classList.toggle('a11y');try{localStorage.setItem('wa-a11y',root.classList.contains('a11y')?'1':'0');}catch(e){}paint();});paint();})();
+document.querySelector('[data-back]')?.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch{}});</script>
 </body>
 </html>

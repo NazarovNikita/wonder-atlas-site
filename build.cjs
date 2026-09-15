@@ -1,20 +1,22 @@
-// Pages of wonder-atlas.nazarov.io: the game, the privacy policy and how to delete data, in Russian and English.
+// Pages of wonder-atlas.nazarov.io: the game, the privacy policy and how to delete data. The English texts are kept
+// here but not published while the game itself (and so its screenshots) is only in Russian: add 'en' to LANGS.
 const fs=require('fs'),path=require('path');
 const ROOT=__dirname;
 const EMAIL='privacy@wonder-atlas.nazarov.io';
 const DEV={ru:'Никита Назаров',en:'Nikita Nazarov'};
 const DATE={ru:'15 сентября 2026 года',en:'September 15, 2026'};
 const mail=`<a href="mailto:${EMAIL}">${EMAIL}</a>`;
+const LANGS=['ru'];
 const T={
  ru:{lang:'ru',other:'en',otherLabel:'English',home:'/',privacy:'/privacy/',del:'/delete/',
   tagline:'Мир открывается по слову',
   about:'Wonder Atlas — игра-кроссворд: собирайте слова из букв круга, открывайте главы и места путешествия. Без рекламы и покупок, играть можно без интернета.',
-  policy:'Политика конфиденциальности',deleteTitle:'Как удалить данные',shots:['Главный экран: глава путешествия и подарок дня','Кроссворд и круг букв','Главы путешествия'],
+  policy:'Политика конфиденциальности',deleteTitle:'Как удалить данные',back:'Назад',a11y:'Для слабовидящих',a11yOff:'Обычная версия',shots:['Главный экран: глава путешествия и подарок дня','Кроссворд и круг букв','Главы путешествия'],
   foot:`Разработчик: ${DEV.ru} · ${mail}`},
  en:{lang:'en',other:'ru',otherLabel:'Русский',home:'/en/',privacy:'/en/privacy/',del:'/en/delete/',
   tagline:'The world opens word by word',
   about:'Wonder Atlas is a crossword game: build words from the letters of the wheel and open the chapters and places of a journey. No ads and no purchases; it plays offline.',
-  policy:'Privacy Policy',deleteTitle:'How to delete your data',shots:['Home: a chapter of the journey and the daily gift','The crossword and the letter wheel','The chapters of the journey'],
+  policy:'Privacy Policy',deleteTitle:'How to delete your data',back:'Back',a11y:'Low vision',a11yOff:'Standard view',shots:['Home: a chapter of the journey and the daily gift','The crossword and the letter wheel','The chapters of the journey'],
   foot:`Developer: ${DEV.en} · ${mail}`},
 };
 const page=(t,{title,description,path:here,body})=>`<!doctype html>
@@ -25,29 +27,37 @@ const page=(t,{title,description,path:here,body})=>`<!doctype html>
 <title>${title}</title>
 <meta name="description" content="${description}">
 <link rel="icon" href="/favicon.png">
-<link rel="alternate" hreflang="ru" href="https://wonder-atlas.nazarov.io${here.replace(/^\/en/,'')}">
+${LANGS.length>1?`<link rel="alternate" hreflang="ru" href="https://wonder-atlas.nazarov.io${here.replace(/^\/en/,'')}">
 <link rel="alternate" hreflang="en" href="https://wonder-atlas.nazarov.io${here.startsWith('/en')?here:'/en'+here}">
-<link rel="stylesheet" href="/style.css">
+`:''}<script>try{if(localStorage.getItem('wa-a11y')==='1')document.documentElement.classList.add('a11y');}catch(e){}</script>
+<link rel="preload" href="/fonts/nunito-${t.lang==='ru'?'cyrillic':'latin'}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=${hash('style.css')}">
 </head>
 <body>
 <div class="page">
-<header class="top"><a class="brand" href="${t.home}"><img src="/icon.png" alt="" width="48" height="48">Wonder Atlas</a><a class="lang" href="${t.lang==='ru'?'/en'+here:here.replace(/^\/en/,'')}" hreflang="${t.other}" lang="${t.other}">${t.otherLabel}</a></header>
+<header class="top">${here===t.home?'<span class="brand" aria-current="page">':'<a class="brand" href="'+t.home+'">'}<img src="/icon.png" alt="" width="48" height="48"><span>Wonder Atlas</span>${here===t.home?'</span>':'</a>'}<span class="tools"><button type="button" class="a11y-toggle" data-a11y aria-pressed="false" data-on="${t.a11yOff}" data-off="${t.a11y}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>${t.a11y}</span></button>${LANGS.length>1?`<a class="lang" href="${t.lang==='ru'?'/en'+here:here.replace(/^\/en/,'')}" hreflang="${t.other}" lang="${t.other}"><span class="lang-full">${t.otherLabel}</span><span class="lang-code" aria-hidden="true">${t.other.toUpperCase()}</span></a>`:''}</span></header>
 <main class="card">
-${body}
+${here===t.home||here==='/'?'':`<a class="back" href="${t.home}" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${t.back}</a>
+`}${body}
 </main>
 <p class="foot">${t.foot}</p>
 </div>
+<script>(()=>{const root=document.documentElement,button=document.querySelector('[data-a11y]');
+ const paint=()=>{const on=root.classList.contains('a11y');button.setAttribute('aria-pressed',String(on));button.querySelector('span').textContent=on?button.dataset.on:button.dataset.off;};
+ button.addEventListener('click',()=>{root.classList.toggle('a11y');try{localStorage.setItem('wa-a11y',root.classList.contains('a11y')?'1':'0');}catch(e){}paint();});paint();})();
+document.querySelector('[data-back]')?.addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch{}});</script>
 </body>
 </html>
 `;
+const crypto=require('crypto');const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT,f))).digest('hex').slice(0,10);
 const out=(rel,html)=>{const file=path.join(ROOT,rel);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html);};
 
 // ---------- Home
-for(const t of Object.values(T)){
+for(const t of LANGS.map(l=>T[l])){
  out((t.lang==='en'?'en/':'')+'index.html',page(t,{title:'Wonder Atlas',description:t.about,path:t.home==='/'?'/':'/en/',body:`<h1>Wonder Atlas</h1>
 <p class="date">${t.tagline}</p>
 <p>${t.about}</p>
-<div class="shots">${['home','game','chapters'].map((n,i)=>`<figure><img src="/screens/${n}.jpg" width="720" height="1558" alt="${t.shots[i]}" loading="lazy"><figcaption>${t.shots[i]}</figcaption></figure>`).join('')}</div>
+<div class="shots">${['home','game','chapters'].map((n,i)=>`<figure><img src="/screens/${n}.jpg?v=${hash('screens/'+n+'.jpg')}" width="720" height="1558" alt="${t.shots[i]}" loading="lazy"><figcaption>${t.shots[i]}</figcaption></figure>`).join('')}</div>
 <div class="actions"><a class="button" href="${t.privacy}">${t.policy}</a><a class="button plain" href="${t.del}">${t.deleteTitle}</a></div>`}));
 }
 
@@ -71,8 +81,8 @@ ru:`<h1>Политика конфиденциальности</h1>
 <p>Игра не запрашивает доступ к местоположению, контактам, фото, микрофону и камере, не использует рекламный идентификатор, не собирает адрес электронной почты и платёжные данные.</p>
 <h2>Как долго хранятся данные и как их удалить</h2>
 <ul>
-<li>Прогресс на телефоне хранится, пока установлена игра. Он удаляется кнопкой «Удалить мои данные» в настройках игры, очисткой данных приложения или удалением игры.</li>
-<li>Облачное сохранение хранится в вашем аккаунте Google, пока вы его не удалите: кнопкой «Удалить мои данные» в игре или средствами Google Play Игр.</li>
+<li>Прогресс на телефоне хранится, пока установлена игра. Он удаляется кнопкой «Удалить данные» в настройках игры, очисткой данных приложения или удалением игры.</li>
+<li>Облачное сохранение хранится в вашем аккаунте Google, пока вы его не удалите: кнопкой «Удалить данные» в игре или средствами Google Play Игр.</li>
 </ul>
 <p>Подробно — на странице <a href="/delete/">«Как удалить данные»</a>.</p>
 <h2>Дети</h2>
@@ -99,8 +109,8 @@ en:`<h1>Privacy Policy</h1>
 <p>The game does not ask for access to your location, contacts, photos, microphone or camera, does not use the advertising ID, and does not collect email addresses or payment details.</p>
 <h2>How long data is kept and how to delete it</h2>
 <ul>
-<li>Progress on your phone is kept while the game is installed. It is removed with “Delete my data” in the game settings, by clearing the app's data, or by uninstalling the game.</li>
-<li>The cloud save stays in your Google account until you delete it — with “Delete my data” in the game or through Google Play Games.</li>
+<li>Progress on your phone is kept while the game is installed. It is removed with “Удалить данные” (Delete data) in the game settings, by clearing the app's data, or by uninstalling the game.</li>
+<li>The cloud save stays in your Google account until you delete it — with “Удалить данные” (Delete data) in the game or through Google Play Games.</li>
 </ul>
 <p>See <a href="/en/delete/">How to delete your data</a> for the details.</p>
 <h2>Children</h2>
@@ -109,19 +119,17 @@ en:`<h1>Privacy Policy</h1>
 <p>If this policy changes, the new version will appear on this page with a new effective date.</p>
 <h2>Contact</h2>
 <p>Questions about your data or this policy: ${mail}.</p>`};
-for(const t of Object.values(T))out((t.lang==='en'?'en/':'')+'privacy/index.html',page(t,{title:t.policy+' · Wonder Atlas',description:t.policy+' Wonder Atlas',path:t.privacy,body:privacy[t.lang]}));
+for(const t of LANGS.map(l=>T[l]))out((t.lang==='en'?'en/':'')+'privacy/index.html',page(t,{title:t.policy+' · Wonder Atlas',description:t.policy+' Wonder Atlas',path:t.privacy,body:privacy[t.lang]}));
 
 // ---------- Deleting data
+const steps=texts=>`<ol class="shots steps">${['settings','confirm','done'].map((n,i)=>`<li><img src="/screens/delete-${n}.jpg?v=${hash('screens/delete-'+n+'.jpg')}" width="720" height="1558" alt="" loading="lazy"><p class="cap">${texts[i]}</p></li>`).join('')}</ol>`;
 const del={
 ru:`<h1>Как удалить данные</h1>
 <p class="date">Wonder Atlas · ${DEV.ru}</p>
 <p>У Wonder Atlas нет своего аккаунта: игра хранит прогресс на телефоне и, если вы вошли в Google Play Игры, копию прогресса в облачных сохранениях Play Игр.</p>
 <h2>В игре</h2>
-<ol>
-<li>Откройте настройки игры (шестерёнка на главном экране).</li>
-<li>Внизу нажмите «Удалить мои данные» и подтвердите.</li>
-</ol>
-<p>Игра сразу удалит прогресс на этом телефоне и облачное сохранение Wonder Atlas в Google Play Играх и начнёт путешествие с первого уровня. Отменить удаление нельзя.</p>
+${steps(['Откройте настройки (шестерёнка на главном экране) и внизу нажмите «Удалить данные».','Напишите «удалить данные» и нажмите «Удалить». Так данные не удалятся случайным нажатием.','Готово: нажмите «Выйти», игра закроется.'])}
+<p>Игра удалит прогресс на этом телефоне и, если вы вошли в Play Игры, облачное сохранение Wonder Atlas в Google Play Играх. Отменить удаление нельзя. Если снова открыть игру, путешествие начнётся с первого уровня.</p>
 <h2>Без игры</h2>
 <ul>
 <li>Прогресс на телефоне: удалите игру или очистите её данные в настройках Android (Приложения → Wonder Atlas → Хранилище → Очистить данные).</li>
@@ -133,11 +141,8 @@ en:`<h1>How to delete your data</h1>
 <p class="date">Wonder Atlas · ${DEV.en}</p>
 <p>Wonder Atlas has no account of its own: the game keeps your progress on your phone and, if you are signed in to Google Play Games, a copy of it in Play Games saved games.</p>
 <h2>In the game</h2>
-<ol>
-<li>Open the game settings (the gear on the home screen).</li>
-<li>At the bottom, tap “Delete my data” and confirm.</li>
-</ol>
-<p>The game immediately deletes the progress on this phone and the Wonder Atlas cloud save in Google Play Games, and starts the journey again from the first level. This cannot be undone.</p>
+${steps(['Open the settings (the gear on the home screen) and tap “Удалить данные” (Delete data) at the bottom.','Type “удалить данные” (delete data) and tap “Удалить” (Delete), so a tap by mistake deletes nothing.','Done: tap “Выйти” (Exit) and the game closes.'])}
+<p>The game deletes the progress on this phone and, if you are signed in to Play Games, the Wonder Atlas cloud save in Google Play Games. This cannot be undone. If you open the game again, the journey starts from the first level.</p>
 <h2>Without the game</h2>
 <ul>
 <li>Progress on your phone: uninstall the game or clear its data in Android settings (Apps → Wonder Atlas → Storage → Clear data).</li>
@@ -145,7 +150,7 @@ en:`<h1>How to delete your data</h1>
 </ul>
 <h2>What remains</h2>
 <p>The developer keeps none of your data, so nothing remains with the developer after deletion. If you need help, write to ${mail}.</p>`};
-for(const t of Object.values(T))out((t.lang==='en'?'en/':'')+'delete/index.html',page(t,{title:t.deleteTitle+' · Wonder Atlas',description:t.deleteTitle+' Wonder Atlas',path:t.del,body:del[t.lang]}));
+for(const t of LANGS.map(l=>T[l]))out((t.lang==='en'?'en/':'')+'delete/index.html',page(t,{title:t.deleteTitle+' · Wonder Atlas',description:t.deleteTitle+' Wonder Atlas',path:t.del,body:del[t.lang]}));
 
-out('404.html',page(T.ru,{title:'Wonder Atlas',description:T.ru.about,path:'/',body:`<h1>Страница не найдена</h1><p>Page not found.</p><div class="actions"><a class="button" href="/">Wonder Atlas</a><a class="button plain" href="/en/">English</a></div>`}));
+out('404.html',page(T.ru,{title:'Wonder Atlas',description:T.ru.about,path:'/',body:`<h1>Страница не найдена</h1>${LANGS.includes('en')?'<p>Page not found.</p>':''}<div class="actions"><a class="button" href="/">Wonder Atlas</a>${LANGS.includes('en')?'<a class="button plain" href="/en/">English</a>':''}</div>`}));
 console.log('ok');
