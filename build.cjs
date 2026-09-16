@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path');
 const ROOT=__dirname;
 const EMAIL='privacy@wonder-atlas.nazarov.io';
 const DEV={ru:'Никита Назаров',en:'Nikita Nazarov'};
-const DATE={ru:'15 сентября 2026 года',en:'September 15, 2026'};
+const DATE={ru:'16 сентября 2026 года',en:'September 16, 2026'};
 const mail=`<a href="mailto:${EMAIL}">${EMAIL}</a>`;
 const LANGS=['ru'];
 // Google Play Games is named with its gamepad; the name does not break across lines.
@@ -69,8 +69,8 @@ ru:`<h1>Политика конфиденциальности</h1>
 <p class="date">Wonder Atlas · действует с ${DATE.ru}</p>
 <p>Эта политика описывает, какие данные использует игра Wonder Atlas для Android и что с ними происходит. Разработчик игры — ${DEV.ru}, связаться: ${mail}.</p>
 <div class="short"><ul>
-<li>В игре нет рекламы, аналитики и покупок.</li>
-<li>У игры нет своих серверов: разработчик не получает и не хранит ваши данные.</li>
+<li>В игре нет рекламы и покупок.</li>
+<li>Чтобы находить ошибки и улучшать игру, она отправляет в сервисы Google Firebase отчёты о сбоях и обезличенную статистику использования. Имени, почты и прогресса игры в них нет.</li>
 <li>Данные не продаются и никому не передаются.</li>
 </ul></div>
 <h2>Что хранится на телефоне</h2>
@@ -79,16 +79,24 @@ ru:`<h1>Политика конфиденциальности</h1>
 <p>Если вы вошли в ${pg}, игра получает от Google ваше имя игрока и фото профиля. Они нужны только для того, чтобы показать их в игре, и никуда не отправляются.</p>
 <p>Копия прогресса сохраняется в облачных сохранениях ${pg} в вашем аккаунте Google, чтобы продолжить игру на другом телефоне. У разработчика нет доступа к этому облаку. Вход и облачные сохранения обеспечивает Google по <a href="https://policies.google.com/privacy?hl=ru">Политике конфиденциальности Google</a>.</p>
 <p>Играть можно и без входа — тогда прогресс хранится только на телефоне.</p>
+<h2>Сервисы Google Firebase</h2>
+<p>Игра использует сервисы Firebase компании Google. Они работают по <a href="https://policies.google.com/privacy?hl=ru">Политике конфиденциальности Google</a> и <a href="https://firebase.google.com/support/privacy">условиям обработки данных Firebase</a>.</p>
+<ul>
+<li><b>Firebase Crashlytics — отчёты о сбоях.</b> Если игра вылетела, Google получает отчёт: где в коде произошла ошибка, модель телефона, версия Android и игры, свободная память, случайный идентификатор установки. Отчёты хранятся до 90 дней.</li>
+<li><b>Google Analytics для Firebase — статистика использования.</b> Запуски и продолжительность игры, открытые экраны, версия игры, модель телефона, язык, страна и город, определённые по IP-адресу (сам адрес не сохраняется), случайный идентификатор установки приложения. Разработчик видит только сводные отчёты и не может связать их с конкретным человеком. Данные хранятся не дольше 14 месяцев. Сбор рекламного идентификатора и персонализация рекламы отключены.</li>
+<li><b>Firebase Cloud Messaging — уведомления.</b> Телефон получает случайный токен, по которому игре можно прислать уведомление. Игра не показывает уведомления без разрешения Android.</li>
+</ul>
 <h2>Чего игра не собирает</h2>
 <p>Игра не запрашивает доступ к местоположению, контактам, фото, микрофону и камере, не использует рекламный идентификатор, не собирает адрес электронной почты и платёжные данные.</p>
 <h2>Как долго хранятся данные и как их удалить</h2>
 <ul>
 <li>Прогресс на телефоне хранится, пока установлена игра. Он удаляется кнопкой «Удалить данные» в настройках игры, очисткой данных приложения или удалением игры.</li>
 <li>Облачное сохранение хранится в вашем аккаунте Google, пока вы его не удалите: кнопкой «Удалить данные» в игре или средствами ${pg}.</li>
+<li>Кнопка «Удалить данные» также сбрасывает статистику Firebase на телефоне, удаляет неотправленные отчёты о сбоях, токен уведомлений и идентификатор установки. Уже отправленные обезличенные данные удаляются автоматически по истечении срока хранения. Удалить их раньше можно, написав на ${mail}.</li>
 </ul>
 <p>Подробно — на странице <a href="/delete/">«Как удалить данные»</a>.</p>
 <h2>Дети</h2>
-<p>Игра не собирает персональные данные ни у взрослых, ни у детей сверх описанного выше. Если вы родитель и у вас есть вопросы о данных ребёнка, напишите на ${mail}.</p>
+<p>Игра не собирает персональные данные ни у взрослых, ни у детей сверх описанного выше и не показывает рекламу. Если вы родитель и у вас есть вопросы о данных ребёнка, напишите на ${mail}.</p>
 <h2>Изменения политики</h2>
 <p>Если политика изменится, новая версия появится на этой странице с новой датой вступления в силу.</p>
 <h2>Контакты</h2>
@@ -97,8 +105,8 @@ en:`<h1>Privacy Policy</h1>
 <p class="date">Wonder Atlas · effective ${DATE.en}</p>
 <p>This policy describes what data the Wonder Atlas game for Android uses and what happens to it. The game is developed by ${DEV.en}; contact: ${mail}.</p>
 <div class="short"><ul>
-<li>The game has no ads, no analytics and no purchases.</li>
-<li>The game has no servers of its own: the developer does not receive or store your data.</li>
+<li>The game has no ads and no purchases.</li>
+<li>To find bugs and improve the game, it sends crash reports and anonymous usage statistics to Google Firebase. They contain no name, email or game progress.</li>
 <li>Your data is never sold or shared with anyone.</li>
 </ul></div>
 <h2>What is stored on your phone</h2>
@@ -107,16 +115,24 @@ en:`<h1>Privacy Policy</h1>
 <p>If you sign in to Google Play Games, the game receives your Play Games player name and profile picture from Google. They are used only to show them in the game and are not sent anywhere.</p>
 <p>A copy of your progress is kept in Google Play Games saved games in your Google account, so you can continue on another phone. The developer has no access to this cloud storage. Sign-in and saved games are provided by Google under the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>.</p>
 <p>You can play without signing in; your progress then stays only on your phone.</p>
+<h2>Google Firebase services</h2>
+<p>The game uses Firebase services by Google, which work under the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> and the <a href="https://firebase.google.com/support/privacy">Firebase data processing terms</a>.</p>
+<ul>
+<li><b>Firebase Crashlytics — crash reports.</b> If the game crashes, Google receives a report: where in the code the error happened, the phone model, Android and game versions, free memory and a random installation ID. Reports are kept for up to 90 days.</li>
+<li><b>Google Analytics for Firebase — usage statistics.</b> Launches and play time, opened screens, the game version, phone model, language, and the country and city derived from the IP address (the address itself is not stored), and a random app installation ID. The developer sees only aggregated reports and cannot link them to a person. The data is kept for no longer than 14 months. Collection of the advertising ID and ad personalization are turned off.</li>
+<li><b>Firebase Cloud Messaging — notifications.</b> The phone receives a random token that lets the game send it a notification. The game shows no notifications without Android's permission.</li>
+</ul>
 <h2>What the game does not collect</h2>
 <p>The game does not ask for access to your location, contacts, photos, microphone or camera, does not use the advertising ID, and does not collect email addresses or payment details.</p>
 <h2>How long data is kept and how to delete it</h2>
 <ul>
 <li>Progress on your phone is kept while the game is installed. It is removed with “Удалить данные” (Delete data) in the game settings, by clearing the app's data, or by uninstalling the game.</li>
 <li>The cloud save stays in your Google account until you delete it — with “Удалить данные” (Delete data) in the game or through Google Play Games.</li>
+<li>“Удалить данные” (Delete data) also resets Firebase statistics on the phone and deletes unsent crash reports, the notification token and the installation ID. Anonymous data already sent is deleted automatically when its retention period ends; to have it deleted sooner, write to ${mail}.</li>
 </ul>
 <p>See <a href="/en/delete/">How to delete your data</a> for the details.</p>
 <h2>Children</h2>
-<p>The game collects no personal data from adults or children beyond what is described above. If you are a parent and have questions about your child's data, write to ${mail}.</p>
+<p>The game collects no personal data from adults or children beyond what is described above and shows no ads. If you are a parent and have questions about your child's data, write to ${mail}.</p>
 <h2>Changes to this policy</h2>
 <p>If this policy changes, the new version will appear on this page with a new effective date.</p>
 <h2>Contact</h2>
@@ -138,7 +154,7 @@ ${steps(['Откройте настройки (шестерёнка на гла�
 <li>Облачное сохранение и профиль ${pg} управляются Google: их можно удалить в настройках самого приложения и аккаунта Google.</li>
 </ul>
 <h2>Что остаётся</h2>
-<p>Разработчик не хранит ваших данных, поэтому после удаления у него ничего не остаётся.</p>
+<p>Кнопка «Удалить данные» также сбрасывает статистику Firebase на телефоне и удаляет неотправленные отчёты о сбоях, токен уведомлений и идентификатор установки. Ранее отправленные отчёты о сбоях и обезличенная статистика не связаны с вашим именем и удаляются автоматически: отчёты — через 90 дней, статистика — не позже чем через 14 месяцев. Удалить их раньше можно, написав на ${mail}.</p>
 <p>Если нужна помощь, напишите на ${mail}.</p>`,
 en:`<h1>How to delete your data</h1>
 <p class="date">Wonder Atlas · ${DEV.en}</p>
@@ -152,7 +168,8 @@ ${steps(['Open the settings (the gear on the home screen) and tap “Удали�
 <li>The cloud save and your Google Play Games profile are managed by Google: you can delete them in the Google Play Games and Google account settings.</li>
 </ul>
 <h2>What remains</h2>
-<p>The developer keeps none of your data, so nothing remains with the developer after deletion. If you need help, write to ${mail}.</p>`};
+<p>“Удалить данные” (Delete data) also resets Firebase statistics on the phone and deletes unsent crash reports, the notification token and the installation ID. Crash reports and anonymous statistics sent earlier are not linked to your name and are deleted automatically: reports after 90 days, statistics within 14 months. To have them deleted sooner, write to ${mail}.</p>
+<p>If you need help, write to ${mail}.</p>`};
 for(const t of LANGS.map(l=>T[l]))out((t.lang==='en'?'en/':'')+'delete/index.html',page(t,{title:t.deleteTitle+' · Wonder Atlas',description:t.deleteTitle+' Wonder Atlas',path:t.del,body:del[t.lang]}));
 
 out('404.html',page(T.ru,{title:'Wonder Atlas',description:T.ru.about,path:'/',body:`<h1>Страница не найдена</h1>${LANGS.includes('en')?'<p>Page not found.</p>':''}<div class="actions"><a class="button" href="/">Wonder Atlas</a>${LANGS.includes('en')?'<a class="button plain" href="/en/">English</a>':''}</div>`}));
