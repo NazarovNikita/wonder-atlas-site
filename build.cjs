@@ -83,7 +83,7 @@ ru:`<h1>Политика конфиденциальности</h1>
 <p>Игра использует сервисы Firebase компании Google. Они работают по <a href="https://policies.google.com/privacy?hl=ru">Политике конфиденциальности Google</a> и <a href="https://firebase.google.com/support/privacy">условиям обработки данных Firebase</a>.</p>
 <ul>
 <li><b>Firebase Crashlytics — отчёты о сбоях.</b> Если игра вылетела, Google получает отчёт: где в коде произошла ошибка, модель телефона, версия Android и игры, свободная память, случайный идентификатор установки. Отчёты хранятся до 90 дней.</li>
-<li><b>Google Analytics для Firebase — статистика использования.</b> Запуски и продолжительность игры, открытые экраны, версия игры, модель телефона, язык, страна и город, определённые по IP-адресу (сам адрес не сохраняется), случайный идентификатор установки приложения. Разработчик видит только сводные отчёты и не может связать их с конкретным человеком. Данные хранятся не дольше 14 месяцев. Сбор рекламного идентификатора и персонализация рекламы отключены.</li>
+<li><b>Google Analytics для Firebase — статистика использования.</b> Запуски и продолжительность игры, открытые экраны, версия игры, модель телефона, язык, страна и город, определённые по IP-адресу (сам адрес не сохраняется), случайный идентификатор установки приложения. Разработчик видит только сводные отчёты и не может связать их с конкретным человеком. Данные хранятся 2 месяца и затем удаляются автоматически. Сбор рекламного идентификатора и персонализация рекламы отключены.</li>
 <li><b>Firebase Cloud Messaging — уведомления.</b> Телефон получает случайный токен, по которому игре можно прислать уведомление. Игра не показывает уведомления без разрешения Android.</li>
 </ul>
 <h2>Чего игра не собирает</h2>
@@ -92,7 +92,7 @@ ru:`<h1>Политика конфиденциальности</h1>
 <ul>
 <li>Прогресс на телефоне хранится, пока установлена игра. Он удаляется кнопкой «Удалить данные» в настройках игры, очисткой данных приложения или удалением игры.</li>
 <li>Облачное сохранение хранится в вашем аккаунте Google, пока вы его не удалите: кнопкой «Удалить данные» в игре или средствами ${pg}.</li>
-<li>Кнопка «Удалить данные» также сбрасывает статистику Firebase на телефоне, удаляет неотправленные отчёты о сбоях, токен уведомлений и идентификатор установки. Уже отправленные обезличенные данные удаляются автоматически по истечении срока хранения. Удалить их раньше можно, написав на ${mail}.</li>
+<li>Кнопка «Удалить данные» также сбрасывает статистику Firebase на телефоне, удаляет неотправленные отчёты о сбоях, токен уведомлений и идентификатор установки. Уже отправленные обезличенные данные не связаны с вами и удаляются автоматически: статистика через 2 месяца, отчёты о сбоях через 90 дней.</li>
 </ul>
 <p>Подробно — на странице <a href="/delete/">«Как удалить данные»</a>.</p>
 <h2>Дети</h2>
@@ -119,7 +119,7 @@ en:`<h1>Privacy Policy</h1>
 <p>The game uses Firebase services by Google, which work under the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> and the <a href="https://firebase.google.com/support/privacy">Firebase data processing terms</a>.</p>
 <ul>
 <li><b>Firebase Crashlytics — crash reports.</b> If the game crashes, Google receives a report: where in the code the error happened, the phone model, Android and game versions, free memory and a random installation ID. Reports are kept for up to 90 days.</li>
-<li><b>Google Analytics for Firebase — usage statistics.</b> Launches and play time, opened screens, the game version, phone model, language, and the country and city derived from the IP address (the address itself is not stored), and a random app installation ID. The developer sees only aggregated reports and cannot link them to a person. The data is kept for no longer than 14 months. Collection of the advertising ID and ad personalization are turned off.</li>
+<li><b>Google Analytics for Firebase — usage statistics.</b> Launches and play time, opened screens, the game version, phone model, language, and the country and city derived from the IP address (the address itself is not stored), and a random app installation ID. The developer sees only aggregated reports and cannot link them to a person. The data is kept for 2 months and then deleted automatically. Collection of the advertising ID and ad personalization are turned off.</li>
 <li><b>Firebase Cloud Messaging — notifications.</b> The phone receives a random token that lets the game send it a notification. The game shows no notifications without Android's permission.</li>
 </ul>
 <h2>What the game does not collect</h2>
@@ -128,7 +128,7 @@ en:`<h1>Privacy Policy</h1>
 <ul>
 <li>Progress on your phone is kept while the game is installed. It is removed with “Удалить данные” (Delete data) in the game settings, by clearing the app's data, or by uninstalling the game.</li>
 <li>The cloud save stays in your Google account until you delete it — with “Удалить данные” (Delete data) in the game or through Google Play Games.</li>
-<li>“Удалить данные” (Delete data) also resets Firebase statistics on the phone and deletes unsent crash reports, the notification token and the installation ID. Anonymous data already sent is deleted automatically when its retention period ends; to have it deleted sooner, write to ${mail}.</li>
+<li>“Удалить данные” (Delete data) also resets Firebase statistics on the phone and deletes unsent crash reports, the notification token and the installation ID. Anonymous data already sent is not linked to you and is deleted automatically: statistics after 2 months, crash reports after 90 days.</li>
 </ul>
 <p>See <a href="/en/delete/">How to delete your data</a> for the details.</p>
 <h2>Children</h2>
@@ -154,8 +154,8 @@ ${steps(['Откройте настройки (шестерёнка на гла�
 <li>Облачное сохранение и профиль ${pg} управляются Google: их можно удалить в настройках самого приложения и аккаунта Google.</li>
 </ul>
 <h2>Что остаётся</h2>
-<p>Кнопка «Удалить данные» также сбрасывает статистику Firebase на телефоне и удаляет неотправленные отчёты о сбоях, токен уведомлений и идентификатор установки. Ранее отправленные отчёты о сбоях и обезличенная статистика не связаны с вашим именем и удаляются автоматически: отчёты — через 90 дней, статистика — не позже чем через 14 месяцев. Удалить их раньше можно, написав на ${mail}.</p>
-<p>Если нужна помощь, напишите на ${mail}.</p>`,
+<p>Кнопка «Удалить данные» также сбрасывает статистику Firebase на телефоне и удаляет неотправленные отчёты о сбоях, токен уведомлений и идентификатор установки. Ранее отправленные отчёты о сбоях и обезличенная статистика не связаны с вашим именем и удаляются автоматически: статистика через 2 месяца, отчёты о сбоях через 90 дней.</p>
+<p>Если нужна помощь или есть вопросы о данных, напишите на ${mail}.</p>`,
 en:`<h1>How to delete your data</h1>
 <p class="date">Wonder Atlas · ${DEV.en}</p>
 <p>Wonder Atlas has no account of its own: the game keeps your progress on your phone and, if you are signed in to Google Play Games, a copy of it in Play Games saved games.</p>
@@ -168,8 +168,8 @@ ${steps(['Open the settings (the gear on the home screen) and tap “Удали�
 <li>The cloud save and your Google Play Games profile are managed by Google: you can delete them in the Google Play Games and Google account settings.</li>
 </ul>
 <h2>What remains</h2>
-<p>“Удалить данные” (Delete data) also resets Firebase statistics on the phone and deletes unsent crash reports, the notification token and the installation ID. Crash reports and anonymous statistics sent earlier are not linked to your name and are deleted automatically: reports after 90 days, statistics within 14 months. To have them deleted sooner, write to ${mail}.</p>
-<p>If you need help, write to ${mail}.</p>`};
+<p>“Удалить данные” (Delete data) also resets Firebase statistics on the phone and deletes unsent crash reports, the notification token and the installation ID. Crash reports and anonymous statistics sent earlier are not linked to your name and are deleted automatically: statistics after 2 months, crash reports after 90 days.</p>
+<p>If you need help or have questions about your data, write to ${mail}.</p>`};
 for(const t of LANGS.map(l=>T[l]))out((t.lang==='en'?'en/':'')+'delete/index.html',page(t,{title:t.deleteTitle+' · Wonder Atlas',description:t.deleteTitle+' Wonder Atlas',path:t.del,body:del[t.lang]}));
 
 out('404.html',page(T.ru,{title:'Wonder Atlas',description:T.ru.about,path:'/',body:`<h1>Страница не найдена</h1>${LANGS.includes('en')?'<p>Page not found.</p>':''}<div class="actions"><a class="button" href="/">Wonder Atlas</a>${LANGS.includes('en')?'<a class="button plain" href="/en/">English</a>':''}</div>`}));
