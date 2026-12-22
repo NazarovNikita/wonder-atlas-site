@@ -96,7 +96,7 @@ ru:`<h1>Политика конфиденциальности</h1>
 <h2>Как долго хранятся данные и как их удалить</h2>
 <ul>
 <li>Прогресс на телефоне хранится, пока установлена игра. Он удаляется кнопкой «Удалить данные» в настройках игры, очисткой данных приложения или удалением игры.</li>
-<li>Облачное сохранение хранится в вашем аккаунте Google, пока вы его не удалите: кнопкой «Удалить данные», если вы вошли в ${pg}, или <a href="https://support.google.com/googleplay/answer/9130646?hl=ru">в настройках профиля ${pg}</a>.</li>
+<li>Облачное сохранение хранится в вашем аккаунте Google, пока вы его не удалите: кнопкой «Удалить данные», если вы вошли в ${pg}, или <a href="https://support.google.com/googleplay/answer/9130646?hl=ru">в настройках профиля</a> ${pg}.</li>
 <li>Отчёты об ошибках хранит Google. По <a href="https://firebase.google.com/support/privacy">документации Firebase</a>, Crashlytics хранит их вместе с идентификаторами 90 дней, после чего начинает удалять. Идентификатор Firebase Installations хранится до запроса на удаление и после него удаляется с серверов Google в течение 180 дней.</li>
 <li>Кнопка «Удалить данные» запрашивает удаление идентификатора Firebase Installations и удаляет отчёты, которые ещё хранит Crashlytics на телефоне. Уже отправленные отчёты она не отзывает. Отчёт или запись о начале сеанса, которые до удаления были переданы на отправку без сети, могут уйти после её появления, обычно в течение 7 дней.</li>
 </ul>
@@ -159,7 +159,7 @@ ru:`<h1>Как удалить данные</h1>
 <p>У Wonder Atlas нет своего аккаунта: игра хранит прогресс на телефоне и, если вы вошли в ${pg}, копию прогресса в его облачных сохранениях.</p>
 <h2>В игре</h2>
 ${steps(['Откройте настройки (шестерёнка на главном экране) и внизу нажмите «Удалить данные».','Напишите «удалить данные» и нажмите «Удалить». Так данные не удалятся случайным нажатием.','Готово: нажмите «Выйти», игра закроется.'])}
-<p>Отменить удаление нельзя. Если снова открыть игру, путешествие начнётся с первого уровня.</p>
+<p>Вернуть удалённый прогресс нельзя. Если снова открыть игру, путешествие начнётся с первого уровня.</p>
 <h2>Что удаляется</h2>
 <ul>
 <li><b>Если вы вошли в ${pg}</b>, сначала удаляется облачное сохранение Wonder Atlas, затем прогресс и настройки на телефоне. Если облако не подтвердило удаление, прогресс на телефоне остаётся, а синхронизация приостанавливается. Удаление можно повторить сразу, а при следующем запуске игры — завершить или отменить.</li>
@@ -184,7 +184,7 @@ en:`<h1>How to delete your data</h1>
 <p>Wonder Atlas has no account of its own: the game keeps your progress on your phone and, if you are signed in to Google Play Games, a copy of it in Play Games saved games.</p>
 <h2>In the game</h2>
 ${steps(['Open the settings (the gear on the home screen) and tap “Удалить данные” (Delete data) at the bottom.','Type “удалить данные” (delete data) and tap “Удалить” (Delete), so a tap by mistake deletes nothing.','Done: tap “Выйти” (Exit) and the game closes.'])}
-<p>This cannot be undone. If you open the game again, the journey starts from the first level.</p>
+<p>Deleted progress cannot be restored. If you open the game again, the journey starts from the first level.</p>
 <h2>What is deleted</h2>
 <ul>
 <li><b>If you are signed in to Google Play Games</b>, the Wonder Atlas cloud save is deleted first, then the progress and settings on your phone. If the cloud does not confirm the deletion, the progress on the phone stays and syncing is paused. You can repeat the deletion right away, and at the next start of the game finish or cancel it.</li>
